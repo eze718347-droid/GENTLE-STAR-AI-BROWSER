@@ -1,0 +1,37 @@
+
+name: Build GENTLE STAR AI BROWSER
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Unpack project
+        run: unzip -q GENTLE_STAR_AI_BROWSER_Android_Starter.zip -d project
+
+      - name: Build APK
+        working-directory: project/GentleStarAIBrowser
+        run: gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GENTLE-STAR-AI-BROWSER
+          path: project/GentleStarAIBrowser/app/build/outputs/apk/deb
+          ug/*.apk
