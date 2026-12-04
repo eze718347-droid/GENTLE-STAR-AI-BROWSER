@@ -239,4 +239,4 @@ abstract class BrowserBaseActivity : Activity() {
                         }
                                                                                                         }
                                                                 }
-}
+} 
